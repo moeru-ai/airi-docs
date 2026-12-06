@@ -23,9 +23,9 @@ export const contactEmail = 'airi@moeru.ai'
 export const sponsor = 'https://github.com/sponsors/nekomeowww'
 
 /* Analytics */
-// The docs site has its own OpenPanel project, apart from the AIRI apps.
-// This public client accepts only the docs origin. Never add a client secret here.
-export const openpanel = {
-  apiUrl: 'https://analytics.airi.build/api',
-  clientId: '85a92cc3-0c5c-412a-b5b6-1c2447ad9e63',
+// The docs site has its own PostHog project (795164), apart from the AIRI apps.
+// Only the browser-safe public project key belongs here; never add a personal API key.
+export const posthog = {
+  apiHost: 'https://t.airi.build',
+  projectKey: 'phc_pP8YPStLSNB6rkwrPe8zAv7gbhAY96NbmEL4VJqSWpn7',
 } as const

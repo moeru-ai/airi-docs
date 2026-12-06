@@ -12,6 +12,7 @@ overrides:
 
 allowBuilds:
   '@napi-rs/image': true
+  core-js: false
   esbuild: true
   vue-demi: false
 
@@ -34,7 +35,6 @@ catalog:
   '@napi-rs/image': ^1.14.0
   '@nolebase/vitepress-plugin-git-changelog': ^2.18.2
   '@nolebase/vitepress-plugin-page-properties': ^2.18.2
-  '@openpanel/web': 1.4.1
   '@proj-airi/chromatic': ^1.1.4
   '@proj-airi/ui': 0.14.1
   '@proj-airi/unocss-preset-chromatic': ^1.1.4
@@ -60,6 +60,7 @@ catalog:
   motion-v: ^2.4.0
   oxc-minify: ^0.146.0
   pathe: ^2.0.3
+  posthog-js: ^1.440.0
   reka-ui: ^2.10.3
   tinyglobby: ^0.2.17
   tsdown: ^0.22.14

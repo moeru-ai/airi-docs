@@ -17,7 +17,7 @@ export default createTheme({
   blogPosts,
   enhanceApp() {
     if (!import.meta.env.SSR && import.meta.env.PROD) {
-      import('../modules/openpanel')
+      import('../modules/posthog').catch(() => {})
     }
   },
 })
