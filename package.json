@@ -25,7 +25,6 @@
   "dependencies": {
     "@iconify/vue": "catalog:",
     "@moeru/std": "catalog:",
-    "@openpanel/web": "catalog:",
     "@proj-airi/chromatic": "catalog:",
     "@proj-airi/ui": "catalog:",
     "@proj-airi/vitepress-theme": "workspace:^",
@@ -35,6 +34,7 @@
     "date-fns": "catalog:",
     "motion-v": "catalog:",
     "pathe": "catalog:",
+    "posthog-js": "catalog:",
     "reka-ui": "catalog:",
     "uncrypto": "catalog:",
     "vue": "catalog:",
