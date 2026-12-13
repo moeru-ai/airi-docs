@@ -27,7 +27,7 @@ For help with AIRI Lite, bug reports, or suggestions, email [support-airi@moeru.
 
 This policy applies only to the AIRI Lite iOS app and its official mobile services. It does not replace the separate privacy policies for the Project AIRI website, desktop apps, or third-party services.
 
-In this policy, “we” means the AIRI Lite developer and Project AIRI maintainers who provide the app’s official services. When you use a third-party service, that service’s terms and privacy policy may also apply.
+In this policy, "we" means the AIRI Lite developer and Project AIRI maintainers who provide the app's official services. When you use a third-party service, that service's terms and privacy policy may also apply.
 
 ## 2. Data we process {#data}
 
@@ -55,7 +55,7 @@ In this policy, “we” means the AIRI Lite developer and Project AIRI maintain
 
 ## 2.2 Cloud sync and local copies {#cloud-sync}
 
-Cloud Sync is off by default. When enabled, it syncs character cards and chat text and automatically downloads chat images already in the cloud. “Upload chat images” is a separate option, off by default. When enabled, the app uploads images to AIRI before first syncing the associated message. It does not add images to previously synced messages. Turning off uploads leaves existing cloud images in place. You can still choose to send images to cloud AI.
+Cloud Sync is off by default. When enabled, it syncs character cards and chat text and automatically downloads chat images already in the cloud. "Upload chat images" is a separate option, off by default. When enabled, the app uploads images to AIRI before first syncing the associated message. It does not add images to previously synced messages. Turning off uploads leaves existing cloud images in place. You can still choose to send images to cloud AI.
 
 Character cloud sync and automatic upload of newly imported models have separate controls. Disabling sync stops new synchronization work; it does not automatically delete earlier uploads. Removing a model locally or uninstalling the app also does not automatically delete its cloud copy. Use the relevant cloud-deletion control or contact support to request removal.
 
@@ -63,11 +63,11 @@ Product analytics is separate from cloud AI, character and model sync, and chat 
 
 ## 2.3 Face Data (ARKit and TrueDepth) {#face-data}
 
-Only after you turn on “Look at me” and grant camera access does AIRI Lite use ARKit and the front camera, including the TrueDepth camera on supported devices, to track one face while the main stage is visible in the foreground. The app reads the face position and tracking status and converts the position to screen coordinates solely to direct the character’s gaze toward you. We do not identify you or create a facial profile.
+Only after you turn on "Look at me" and grant camera access does AIRI Lite use ARKit and the front camera, including the TrueDepth camera on supported devices, to track one face while the main stage is visible in the foreground. The app reads the face position and tracking status and converts the position to screen coordinates solely to direct the character's gaze toward you. We do not identify you or create a facial profile.
 
 Tracking data is processed temporarily in device memory only. New positions replace previous ones, and the target position is cleared when tracking stops. We do not save tracking images, facial geometry or position histories, upload this data to AIRI, or share it with any third party, including AI or analytics providers. There is no stored face data to delete later. The device remembers the feature setting, not your face.
 
-You can turn off “Look at me” at any time in appearance settings. Tracking also stops when you leave the main stage or move the app to the background. Sending chat images and saving or sharing photos are separate actions described in Section 2.1.
+You can turn off "Look at me" at any time in appearance settings. Tracking also stops when you leave the main stage or move the app to the background. Sending chat images and saving or sharing photos are separate actions described in Section 2.1.
 
 ## 3. Product analytics {#analytics}
 
@@ -88,11 +88,11 @@ The app does not capture screen images, and SDK-level automatic screen-view capt
 
 We transfer data to service providers only as needed to provide a feature, keep the service secure, or meet legal obligations. Providers may include Apple for sign-in, app distribution, and in-app purchases; the AIRI official backend; third-party AI and speech service providers; and PostHog only when you enable analytics.
 
-Cloud chat uses OpenAI models via OpenRouter by default. Other configurations can use Amazon Bedrock. AIRI sends the relevant provider the messages, images you select, context and memory excerpts needed for the request. When you use web search, OpenRouter’s search tool and downstream search services may receive queries derived from your conversation. You can disable web search in App Settings.
+Cloud chat uses OpenAI models via OpenRouter by default. Other configurations can use Amazon Bedrock. AIRI sends the relevant provider the messages, images you select, context and memory excerpts needed for the request. When you use web search, OpenRouter's search tool and downstream search services may receive queries derived from your conversation. You can disable web search in App Settings.
 
 The speech synthesis provider depends on the selected voice, model and service configuration. Providers may include StepFun, Volcengine, Alibaba Cloud CosyVoice and Fish Audio. The provider processes the text to read aloud, voice selection and synthesis settings. Voice input uses Apple speech recognition as described in Section 2.1. The recipients depend on your choices and the service configuration. Third parties may retain inputs, images, queries or outputs under their policies and account settings. We cannot guarantee zero data retention for every request.
 
-We require every third party that can access user data to provide the same or an equivalent level of protection as this policy and Apple’s requirements.
+We require every third party that can access user data to provide the same or an equivalent level of protection as this policy and Apple's requirements.
 
 We do not sell or rent personal data. We do not disclose it to other parties except when required by law, necessary to protect users or the service, or part of a business transfer that remains subject to this policy.
 
@@ -119,7 +119,7 @@ Manage character cards and uploaded models through the relevant cloud controls; 
 ## 7. Your choices and rights {#choices}
 
 - In versions with AI sharing controls, AIRI Lite asks for permission before sharing your content with third-party AI services for the first time. You can decline and keep using a local model. Choose App Settings → Data & Privacy → Revoke AI sharing to stop new requests on this device for the current account. This does not recall data already sent or change cloud sync or product analytics.
-- You can turn off “Look at me” in appearance settings, or revoke camera or speech recognition access in iOS Settings. End a voice conversation to stop microphone capture.
+- You can turn off "Look at me" in appearance settings, or revoke camera or speech recognition access in iOS Settings. End a voice conversation to stop microphone capture.
 - Enable or disable product analytics under Settings → Data & Privacy.
 - Review, edit, unpin, or delete local memories in the app, and remove a custom chat background.
 - Manage Photos, Microphone, Location, Calendar, and Notifications permissions in iOS Settings. Weather can use a manually selected city. You can also disable character cloud sync and automatic upload of newly imported models.
