@@ -1,0 +1,4 @@
+/* The browser positions the fragment before VitePress mounts on a direct review link. */
+.docs-article #face-data {
+  scroll-margin-top: calc(7.25rem + 18px);
+}

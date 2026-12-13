@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
-import { useData, useRoute } from 'vitepress'
-import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+
+import { useLanguageLinks } from '../composables/language-links'
 
 import DropdownMenu from './DropdownMenu.vue'
 
@@ -10,20 +10,8 @@ const props = defineProps<{
   hideIcon?: boolean
 }>()
 
-const { site, lang } = useData()
-const route = useRoute()
 const { t } = useI18n()
-
-const languages = computed(() => {
-  const replacedLink = (targetLang: string) => {
-    return route.path.replace(`/${lang.value}/`, `/${targetLang}/`)
-  }
-
-  return Object.values(site.value.locales).map(locale => ({
-    text: locale.label,
-    link: replacedLink(locale.lang!),
-  }))
-})
+const languages = useLanguageLinks()
 </script>
 
 <template>
