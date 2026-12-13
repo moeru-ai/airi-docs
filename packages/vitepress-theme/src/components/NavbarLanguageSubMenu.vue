@@ -1,24 +1,12 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
 import { DropdownMenuItem, DropdownMenuPortal, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from 'reka-ui'
-import { useData, useRoute } from 'vitepress'
-import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-const { site, lang } = useData()
-const route = useRoute()
+import { useLanguageLinks } from '../composables/language-links'
+
 const { t } = useI18n()
-
-const languages = computed(() => {
-  const replacedLink = (targetLang: string) => {
-    return route.path.replace(`/${lang.value}/`, `/${targetLang}/`)
-  }
-
-  return Object.values(site.value.locales).map(locale => ({
-    text: locale.label,
-    link: replacedLink(locale.lang!),
-  }))
-})
+const languages = useLanguageLinks()
 </script>
 
 <template>

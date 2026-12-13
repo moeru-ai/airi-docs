@@ -9,6 +9,8 @@ import messages from '../locales'
 import * as authorsData from '../functions/authors.data'
 import { data as blogPosts } from '../functions/blog.data'
 
+import './lite.css'
+
 export default createTheme({
   home: Home,
   docBackdrop: DocBackdrop,

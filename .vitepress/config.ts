@@ -97,6 +97,7 @@ export default defineConfig<ThemeConfig>({
             text: 'About',
             items: [
               { text: 'Brand Kit', link: withBase('/en/brand') },
+              { text: 'AIRI Lite Support', link: withBase('/en/lite/support/') },
               { text: 'Privacy Policy', link: withBase('/en/about/privacy') },
               { text: 'Terms of Use', link: withBase('/en/about/terms') },
             ],
@@ -338,6 +339,7 @@ export default defineConfig<ThemeConfig>({
             items: [
               // The brand page is available only in English.
               { text: '品牌资源', link: withBase('/en/brand') },
+              { text: 'AIRI Lite 技术支持', link: withBase('/zh-Hans/lite/support/') },
               { text: '隐私政策', link: withBase('/zh-Hans/about/privacy') },
               { text: '使用条款', link: withBase('/zh-Hans/about/terms') },
             ],
@@ -582,6 +584,7 @@ export default defineConfig<ThemeConfig>({
             items: [
               // The brand page is available only in English.
               { text: 'ブランドキット', link: withBase('/en/brand') },
+              { text: 'AIRI Lite サポート', link: withBase('/ja/lite/support/') },
               { text: 'プライバシーポリシー', link: withBase('/ja/about/privacy') },
               { text: '利用規約', link: withBase('/ja/about/terms') },
             ],
@@ -721,6 +724,7 @@ export default defineConfig<ThemeConfig>({
             items: [
               // The brand page is available only in English.
               { text: '브랜드 키트', link: withBase('/en/brand') },
+              { text: 'AIRI Lite 지원 (영어)', link: withBase('/en/lite/support/') },
               { text: '개인정보 처리방침', link: withBase('/ko/about/privacy') },
               { text: '이용약관', link: withBase('/ko/about/terms') },
             ],
@@ -965,7 +969,22 @@ export default defineConfig<ThemeConfig>({
   srcDir: 'content',
   appearance: 'dark',
   markdown: themeMarkdownOptions(),
-  transformPageData,
+  /** Limit the language menu to the translations available for each Lite document. */
+  transformPageData(pageData) {
+    transformPageData(pageData)
+    const match = pageData.relativePath.match(/^(en|zh-Hans|zh-Hant|ja)\/lite\/(support|privacy)\/index\.md$/)
+    if (!match)
+      return
+
+    const [, language, document] = match
+    pageData.frontmatter.lang = language
+    pageData.frontmatter.languageLinks = [
+      { text: 'English', link: withBase(`/en/lite/${document}/`) },
+      { text: '简体中文', link: withBase(`/zh-Hans/lite/${document}/`) },
+      { text: '繁體中文', link: withBase(`/zh-Hant/lite/${document}/`) },
+      { text: '日本語', link: withBase(`/ja/lite/${document}/`) },
+    ]
+  },
   vite: {
     // The brand page imports a Vue SFC source from this package, so the package must go through the Vite pipeline.
     ssr: { noExternal: ['@proj-airi/ui'] },

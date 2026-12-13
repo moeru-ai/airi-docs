@@ -166,6 +166,7 @@ watch(path, () => {
             :transition="{ duration: 0.2, ease: 'easeInOut' }"
           >
             <article
+              :lang="frontmatter.lang"
               class="docs-article max-w-none w-full font-sans prose prose-slate dark:prose-invert"
             >
               <h1>
