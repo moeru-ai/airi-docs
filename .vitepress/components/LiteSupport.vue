@@ -12,7 +12,6 @@ const email = 'support-airi@moeru.ai'
 const { frontmatter } = useData()
 const labels = computed(() => frontmatter.value.support)
 const base = computed(() => withBase(`/${frontmatter.value.lang}/lite/`))
-const legalBase = computed(() => `https://neko-233.github.io/airi-pocket-privacy/${frontmatter.value.lang}/`)
 const result = ref<'copied' | 'failed'>()
 const { start: resetFeedback } = useTimeoutFn(() => result.value = undefined, 3200, { immediate: false })
 
@@ -54,7 +53,7 @@ async function copyEmail() {
 
     <div class="grid gap-4 sm:grid-cols-2">
       <LinkGroup :title="labels.accounts" icon="i-lucide:wallet">
-        <LinkGroupItem :href="`${legalBase}account-deletion/`">
+        <LinkGroupItem :href="`${base}account-deletion/`">
           {{ labels.deletion }}
         </LinkGroupItem>
         <LinkGroupItem href="https://apps.apple.com/account/subscriptions">
@@ -71,7 +70,7 @@ async function copyEmail() {
         <LinkGroupItem :href="`${base}privacy/#face-data`" target="_self">
           {{ labels.face }}
         </LinkGroupItem>
-        <LinkGroupItem :href="`${legalBase}terms/`">
+        <LinkGroupItem :href="`${base}terms/`">
           {{ labels.terms }}
         </LinkGroupItem>
       </LinkGroup>

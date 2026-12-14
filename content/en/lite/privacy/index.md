@@ -7,7 +7,7 @@ pageMeta: false
 gitChangelog: false
 ---
 
-[Support](/en/lite/support/) · [Terms of Service](https://neko-233.github.io/airi-pocket-privacy/en/terms/) · [Account Deletion](https://neko-233.github.io/airi-pocket-privacy/en/account-deletion/)
+[Support](/en/lite/support/) · [Terms of Service](/en/lite/terms/) · [Account Deletion](/en/lite/account-deletion/)
 
 [简体中文](/zh-Hans/lite/privacy/) · [繁體中文](/zh-Hant/lite/privacy/) · **English** · [日本語](/ja/lite/privacy/)
 

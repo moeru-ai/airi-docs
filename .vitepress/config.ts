@@ -972,7 +972,7 @@ export default defineConfig<ThemeConfig>({
   /** Limit the language menu to the translations available for each Lite document. */
   transformPageData(pageData) {
     transformPageData(pageData)
-    const match = pageData.relativePath.match(/^(en|zh-Hans|zh-Hant|ja)\/lite\/(support|privacy)\/index\.md$/)
+    const match = pageData.relativePath.match(/^(en|zh-Hans|zh-Hant|ja)\/lite\/(support|privacy|terms|account-deletion)\/index\.md$/)
     if (!match)
       return
 

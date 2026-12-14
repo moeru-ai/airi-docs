@@ -7,7 +7,7 @@ pageMeta: false
 gitChangelog: false
 ---
 
-[技術支援](/zh-Hant/lite/support/) · [服務條款](https://neko-233.github.io/airi-pocket-privacy/zh-Hant/terms/) · [帳號刪除](https://neko-233.github.io/airi-pocket-privacy/zh-Hant/account-deletion/)
+[技術支援](/zh-Hant/lite/support/) · [服務條款](/zh-Hant/lite/terms/) · [帳號刪除](/zh-Hant/lite/account-deletion/)
 
 [简体中文](/zh-Hans/lite/privacy/) · **繁體中文** · [English](/en/lite/privacy/) · [日本語](/ja/lite/privacy/)
 
