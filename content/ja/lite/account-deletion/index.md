@@ -11,7 +11,7 @@ gitChangelog: false
 
 [简体中文](/zh-Hans/lite/account-deletion/) · [繁體中文](/zh-Hant/lite/account-deletion/) · [English](/en/lite/account-deletion/) · **日本語**
 
-発効日：2026年11月13日 · バージョン 1.2
+発効日：2026 年 11 月 13 日 · バージョン 1.2
 
 メインサイトへのアクセスやサポートへの連絡なしで、AIRI Lite アプリ内から直接アカウント削除を申請できます。
 

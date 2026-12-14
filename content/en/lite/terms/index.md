@@ -36,7 +36,7 @@ The service does not provide medical, legal, financial, or other professional ad
 ## 4. Acceptable use {#conduct}
 
 - Do not use the service to break the law, infringe rights, harass, deceive, harm others, or create or distribute illegal content.
-- Do not bypass access controls, abuse quotas, automate attacks, disrupt the service, reverse-engineer another person’s credentials, or probe unauthorized data.
+- Do not bypass access controls, abuse quotas, automate attacks, disrupt the service, reverse-engineer another person's credentials, or probe unauthorized data.
 - Do not impersonate another person or represent AI output as having been created by a real person.
 - Ensure that you have the rights needed for content you submit and that your use complies with applicable law.
 
@@ -50,7 +50,7 @@ Before uploading a character card or model, make sure its license permits the re
 
 ## 6. Purchases, Flux, and refunds {#purchases}
 
-In-app purchases are handled through Apple StoreKit and your App Store account. Prices, taxes, refunds, and payment methods are governed by Apple’s rules and the information shown at purchase.
+In-app purchases are handled through Apple StoreKit and your App Store account. Prices, taxes, refunds, and payment methods are governed by Apple's rules and the information shown at purchase.
 
 Flux is metered-use credit for AIRI official features that support the account's balance, as described by the relevant product. It is not currency and cannot be redeemed for cash or transferred. Flux obtained through in-app purchase does not automatically expire with time or subscription cancellation and is recorded separately from periodically refilled Capacitor quota.
 
@@ -89,7 +89,7 @@ You may stop using the service and request account deletion in the app at any ti
 
 ## 9. Disclaimers and limits of liability {#disclaimer}
 
-To the maximum extent permitted by law, the service is provided “as is” and “as available,” without a promise of continuous availability, error-free operation, or fitness for a particular purpose.
+To the maximum extent permitted by law, the service is provided "as is" and "as available," without a promise of continuous availability, error-free operation, or fitness for a particular purpose.
 
 To the maximum extent permitted by law, we are not liable for indirect, incidental, special, consequential, or lost-data or lost-profit damages. Nothing here excludes consumer rights or liabilities that cannot legally be excluded.
 

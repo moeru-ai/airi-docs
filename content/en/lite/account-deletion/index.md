@@ -24,7 +24,7 @@ You can request account deletion directly inside AIRI Lite without visiting the 
 1. Sign in to **AIRI Lite** and open **Settings** using the settings button on the Stage screen or the App Settings entry on the character screen.
 2. Tap the account profile at the top of Settings to open **Account**.
 3. Scroll down and tap **Delete Account** below Sign Out. Read the warning and enter the requested confirmation (your account email for an email account), then tap **Delete Permanently**.
-4. If identity verification is requested, follow the in-app instructions to verify your password or reauthenticate with your sign-in provider. After deletion succeeds, the app displays “Account deleted” and returns to the sign-in screen. This flow does not require an email confirmation link.
+4. If identity verification is requested, follow the in-app instructions to verify your password or reauthenticate with your sign-in provider. After deletion succeeds, the app displays "Account deleted" and returns to the sign-in screen. This flow does not require an email confirmation link.
 
 ## What is deleted {#deleted}
 

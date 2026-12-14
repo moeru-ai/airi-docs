@@ -11,7 +11,7 @@ gitChangelog: false
 
 [简体中文](/zh-Hans/lite/terms/) · [繁體中文](/zh-Hant/lite/terms/) · [English](/en/lite/terms/) · **日本語**
 
-発効日：2026年11月13日 · バージョン 1.2
+発効日：2026 年 11 月 13 日 · バージョン 1.2
 
 本規約は、AIRI Lite のアカウント、AI チャット、音声、購入、その他のモバイル機能を利用する際の基本ルールを定めます。
 
