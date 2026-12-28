@@ -6,6 +6,8 @@ import { useCurrentElement } from '@vueuse/core'
 import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger } from 'reka-ui'
 import { computed, watch } from 'vue'
 
+import NavIcon from './NavIcon.vue'
+
 import { useSidebarControl } from '../composables/sidebar'
 
 const props = withDefaults(defineProps<{
@@ -52,9 +54,11 @@ watch(isActiveLink, () => {
     >
       <span
         :style="contentStyle"
-        class="min-w-0 flex-1 truncate text-left font-semibold"
-        v-html="item.text"
-      />
+        class="min-w-0 flex flex-1 items-center gap-2 text-left font-semibold"
+      >
+        <NavIcon v-if="item.icon" :icon="item.icon" class="text-base opacity-80" />
+        <span class="min-w-0 truncate" v-html="item.text" />
+      </span>
       <Icon
         icon="lucide:chevron-down"
         class="ml-2 flex-none text-lg text-muted-foreground transition group-hover:text-foreground"
@@ -86,8 +90,10 @@ watch(isActiveLink, () => {
     <a
       :href="item.link"
       :style="contentStyle"
-      class="min-h-[2.15rem] w-full inline-flex items-center py-0.5 pr-3"
-      v-html="item.text"
-    />
+      class="min-h-[2.15rem] w-full inline-flex items-center gap-2 py-0.5 pr-3"
+    >
+      <NavIcon v-if="item.icon" :icon="item.icon" class="text-base opacity-80" />
+      <span class="min-w-0" v-html="item.text" />
+    </a>
   </div>
 </template>

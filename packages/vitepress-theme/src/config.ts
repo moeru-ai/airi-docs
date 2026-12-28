@@ -40,4 +40,25 @@ export interface Link {
   target?: string
 }
 
-export type ThemeConfig = DefaultTheme.Config & ExtraThemeConfig
+/**
+ * A sidebar item of the theme: a VitePress sidebar item that may also carry an icon.
+ */
+export interface SidebarItem extends Omit<DefaultTheme.SidebarItem, 'items'> {
+  /**
+   * Icon rendered before the text, in the sidebar and in the section tabs.
+   *
+   * Either an UnoCSS icon class such as `i-lucide-book-open` (compiled into the site CSS,
+   * so the site must list it in its UnoCSS content), or an Iconify name such as
+   * `lucide:book-open` (rendered by `@iconify/vue`, which loads the icon at runtime).
+   */
+  icon?: string
+  items?: SidebarItem[]
+}
+
+export interface SidebarMulti {
+  [path: string]: SidebarItem[] | { items: SidebarItem[], base: string }
+}
+
+export type ThemeConfig = Omit<DefaultTheme.Config, 'sidebar'> & ExtraThemeConfig & {
+  sidebar?: SidebarItem[] | SidebarMulti
+}
