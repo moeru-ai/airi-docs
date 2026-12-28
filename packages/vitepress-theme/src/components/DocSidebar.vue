@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { DefaultTheme } from 'vitepress/theme'
+import type { SidebarItem } from '../config'
 
 import DocSidebarItem from './DocSidebarItem.vue'
 
 defineProps<{
-  items: DefaultTheme.SidebarItem[]
+  items: SidebarItem[]
 }>()
 </script>
 

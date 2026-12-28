@@ -34,7 +34,7 @@ import '@fontsource/dm-mono/index.css'
 import '@fontsource/dm-serif-display/index.css'
 import '@fontsource-variable/comfortaa/index.css'
 
-export type { CommunityLinks, ButtonItem, Link, ThemeConfig } from './config'
+export type { ButtonItem, CommunityLinks, Link, SidebarItem, SidebarMulti, ThemeConfig } from './config'
 export type { Author, NavigationPost, PageAuthors, ThemeContext } from './context'
 export { useThemeContext } from './context'
 

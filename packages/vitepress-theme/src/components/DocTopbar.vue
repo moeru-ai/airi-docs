@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DefaultTheme } from 'vitepress'
+import type { SidebarItem } from '../config'
 
 import { Icon } from '@iconify/vue'
 import { useScroll } from '@vueuse/core'
@@ -8,6 +8,7 @@ import { useData, useRoute, withBase } from 'vitepress'
 import { computed, ref, toRefs, watch } from 'vue'
 
 import DocSidebarItem from '../components/DocSidebarItem.vue'
+import NavIcon from '../components/NavIcon.vue'
 
 import { flatten } from '../utils/flatten'
 
@@ -15,7 +16,7 @@ const { path } = toRefs(useRoute())
 const { page, theme } = useData()
 
 const isSidebarOpen = ref(false)
-const sidebar = computed(() => (theme.value.sidebar as (DefaultTheme.SidebarItem & { icon?: string })[]))
+const sidebar = computed(() => theme.value.sidebar as SidebarItem[])
 
 const sectionTabs = computed(() => sidebar.value
   .map((val) => {
@@ -61,7 +62,7 @@ watch(path, () => {
           class="relative mx-4 h-full inline-flex items-center py-2 text-sm text-muted-foreground font-semibold after:absolute after:bottom-0 after:h-0.5 after:w-full hover:border-b-muted after:rounded-t-full after:bg-transparent focus-visible:text-foreground hover:text-foreground after:content-['']"
           transition-colors duration-200 ease-in-out
         >
-          <Icon
+          <NavIcon
             v-if="tab.icon"
             :icon="tab.icon"
             class="mr-2 text-lg"
@@ -97,12 +98,12 @@ watch(path, () => {
 
             <div class="h-full overflow-y-auto pt-8">
               <div
-                v-for="group in theme.sidebar"
+                v-for="group in sidebar"
                 :key="group.text"
                 class="mb-4 flex flex-col gap-1 border-b border-muted px-4 pb-4"
               >
                 <div class="mb-2 ml-2 flex items-center">
-                  <Icon
+                  <NavIcon
                     v-if="group.icon"
                     :icon="group.icon"
                     class="mx-2 text-lg"
