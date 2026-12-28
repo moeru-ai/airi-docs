@@ -1,7 +1,7 @@
 {
   "name": "@proj-airi/vitepress-theme",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "VitePress theme of the Project AIRI documentation site",
   "author": {
     "name": "Moeru AI Project AIRI Team",
