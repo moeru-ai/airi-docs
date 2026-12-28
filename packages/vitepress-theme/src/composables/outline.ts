@@ -104,7 +104,10 @@ export function resolveHeaders(
   const levelsRange
     = (typeof range === 'object' && !Array.isArray(range)
       ? range.level
-      : range) || 2
+      : range)
+    // NOTICE: DocOutline renders `page.headers`, which VitePress collects for h2 and h3 by default
+    // (`markdown.headers.level`). Tracking only h2 here would mark the h2 above an h3 as active.
+    || [2, 3]
 
   const [high, low]: [number, number]
     = typeof levelsRange === 'number'
