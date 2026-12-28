@@ -2,7 +2,7 @@ import type { DefaultTheme } from 'vitepress/theme'
 import type { ComputedRef, Ref } from 'vue'
 
 import { useEventListener } from '@vueuse/core'
-import { useData, withBase } from 'vitepress'
+import { useData, useRoute, withBase } from 'vitepress'
 import {
   computed,
 
@@ -55,7 +55,10 @@ export function useCloseSidebarOnEscape(
 export function useSidebarControl(
   item: ComputedRef<DefaultTheme.SidebarItem>,
 ): SidebarControl {
-  const { page, hash } = useData()
+  const { page } = useData()
+  // `useRoute().hash` works on every VitePress 2 alpha; `useData().hash` was removed in 2.0.0-alpha.21.
+  const route = useRoute()
+  const hash = computed(() => route.hash)
 
   const collapsed = ref(false)
 
