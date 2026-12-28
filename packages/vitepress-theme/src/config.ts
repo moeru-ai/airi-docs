@@ -1,7 +1,10 @@
 import type { DefaultTheme } from 'vitepress'
 
 interface ExtraThemeConfig {
-  homepage: HomePageConfig
+  /**
+   * Buttons of the home page, read by the site's own `home` component.
+   */
+  homepage?: HomePageConfig
   /**
    * Links shown in the "Community" block next to the outline.
    */
