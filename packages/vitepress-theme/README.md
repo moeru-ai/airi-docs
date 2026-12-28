@@ -103,8 +103,17 @@ import Button from '@proj-airi/vitepress-theme/components/Button.vue'
 
 ## Release
 
-From the repository root, `pnpm release` bumps the version and pushes a `v*`
-tag. The `Release` workflow then publishes the package to npm.
+From the repository root, `pnpm release` runs bumpp (`bump.config.ts`). It
+bumps every workspace package to the version you pick, checks that each
+public package packs, and commits and tags the release as `release: vX.Y.Z`
+and `vX.Y.Z`. It does not push. Push the commit and the tag yourself:
+
+```sh
+git push --follow-tags
+```
+
+The pushed tag starts the `Release` workflow, which publishes the package
+to npm.
 
 ## License
 
