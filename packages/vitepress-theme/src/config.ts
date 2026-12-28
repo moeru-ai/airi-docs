@@ -9,6 +9,12 @@ interface ExtraThemeConfig {
    * Links shown in the "Community" block next to the outline.
    */
   community?: CommunityLinks
+  /**
+   * Briefly highlights the heading an anchor link or a URL hash lands on.
+   *
+   * @default true
+   */
+  highlightTargetedHeading?: boolean
 }
 
 export interface CommunityLinks {

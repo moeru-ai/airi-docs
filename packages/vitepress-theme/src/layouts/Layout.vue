@@ -13,6 +13,7 @@ import SearchTrigger from '../components/SearchTrigger.vue'
 import Docs from './Docs.vue'
 import Showcase from './Showcase.vue'
 
+import { useHighlightTargetedHeading } from '../composables/highlight-targeted-heading'
 import { themeColorFromValue, useThemeColor } from '../composables/theme-color'
 
 const { site, theme, frontmatter, lang, isDark } = useData<DefaultTheme.Config>()
@@ -62,6 +63,8 @@ watch(route, () => updateThemeColor(), { immediate: true })
 onMounted(() => updateThemeColor())
 
 const shouldReduceMotion = useLocalStorage('docs:settings/reduce-motion', false)
+
+useHighlightTargetedHeading(shouldReduceMotion)
 
 watch(lang, () => locale.value = lang.value, { immediate: true })
 </script>

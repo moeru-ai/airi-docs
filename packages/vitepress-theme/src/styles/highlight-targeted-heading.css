@@ -1,0 +1,60 @@
+/*
+ * The highlight of the heading an anchor link landed on, toggled by
+ * composables/highlight-targeted-heading.ts. Sites can override the color with
+ * `--airi-targeted-heading-bg`.
+ *
+ * Source: https://github.com/nolebase/integrations/blob/e7a81af023191b778e3175d8a983c499bfb22da2/packages/vitepress-plugin-highlight-targeted-heading/src/client/components/HighlightTargetedHeading.vue#L55-L86
+ * NOTICE: the nolebase plugin colors the text and the background with the tip custom
+ * block colors of the default theme; here only the background changes, in the primary
+ * color of the theme, and the box shadow spreads it past the text like a marker.
+ */
+:root {
+  --airi-targeted-heading-bg: hsl(var(--primary) / 0.16);
+}
+
+.dark {
+  --airi-targeted-heading-bg: hsl(var(--primary) / 0.24);
+}
+
+@keyframes airi-targeted-heading {
+  0% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0.375rem transparent;
+  }
+
+  12%,
+  40% {
+    background-color: var(--airi-targeted-heading-bg);
+    box-shadow: 0 0 0 0.375rem var(--airi-targeted-heading-bg);
+  }
+
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0.375rem transparent;
+  }
+}
+
+/* Holds the highlight without fading, then drops it when the animation ends. */
+@keyframes airi-targeted-heading-static {
+  0%,
+  100% {
+    background-color: var(--airi-targeted-heading-bg);
+    box-shadow: 0 0 0 0.375rem var(--airi-targeted-heading-bg);
+  }
+}
+
+.airi-targeted-heading {
+  border-radius: 0.25rem;
+  animation: airi-targeted-heading 1.6s ease-in-out;
+}
+
+/* `-static` follows the "reduce motion" setting of the theme. */
+.airi-targeted-heading.airi-targeted-heading-static {
+  animation: airi-targeted-heading-static 1.2s step-end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .airi-targeted-heading {
+    animation: airi-targeted-heading-static 1.2s step-end;
+  }
+}
