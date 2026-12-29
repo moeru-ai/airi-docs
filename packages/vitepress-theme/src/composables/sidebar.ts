@@ -1,8 +1,9 @@
-import type { DefaultTheme } from 'vitepress/theme'
 import type { ComputedRef, Ref } from 'vue'
 
+import type { SidebarItem, SidebarMulti } from '../config'
+
 import { useEventListener } from '@vueuse/core'
-import { useData, withBase } from 'vitepress'
+import { useData, useRoute, withBase } from 'vitepress'
 import {
   computed,
 
@@ -24,7 +25,7 @@ export interface SidebarControl {
   toggle: () => void
 }
 
-export interface SidebarItem extends DefaultTheme.SidebarItem {}
+export type { SidebarItem }
 
 /**
  * a11y: cache the element that opened the Sidebar (the menu button) then
@@ -53,9 +54,12 @@ export function useCloseSidebarOnEscape(
 }
 
 export function useSidebarControl(
-  item: ComputedRef<DefaultTheme.SidebarItem>,
+  item: ComputedRef<SidebarItem>,
 ): SidebarControl {
-  const { page, hash } = useData()
+  const { page } = useData()
+  // `useRoute().hash` works on every VitePress 2 alpha; `useData().hash` was removed in 2.0.0-alpha.21.
+  const route = useRoute()
+  const hash = computed(() => route.hash)
 
   const collapsed = ref(false)
 
@@ -194,7 +198,7 @@ function ensureStartingSlash(path: string): string {
  * return empty array.
  */
 export function getSidebar(
-  sidebar: DefaultTheme.Sidebar | undefined,
+  sidebar: SidebarItem[] | SidebarMulti | undefined,
   path: string,
 ): SidebarItem[] {
   if (Array.isArray(sidebar))

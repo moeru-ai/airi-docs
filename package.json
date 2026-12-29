@@ -1,6 +1,7 @@
 {
   "name": "@proj-airi/docs",
   "type": "module",
+  "version": "0.1.1",
   "private": true,
   "packageManager": "pnpm@11.24.0",
   "description": "Documentation website for Project AIRI",
@@ -20,7 +21,7 @@
     "lint:fix": "eslint --fix .",
     "contributors": "tsx scripts/update-contributors.ts",
     "to-avif": "tsx scripts/avif.ts",
-    "release": "pnpm -F @proj-airi/vitepress-theme run release"
+    "release": "bumpp"
   },
   "dependencies": {
     "@iconify/vue": "catalog:",
@@ -51,6 +52,7 @@
     "@types/node": "catalog:",
     "@unocss/eslint-plugin": "catalog:",
     "@vue/tsconfig": "catalog:",
+    "bumpp": "catalog:",
     "eslint": "catalog:",
     "markdown-it": "catalog:",
     "oxc-minify": "catalog:",

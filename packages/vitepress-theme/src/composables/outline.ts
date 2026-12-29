@@ -3,8 +3,10 @@ import type { Ref } from 'vue'
 
 import { useEventListener } from '@vueuse/core'
 // Copied from https://github.com/vuejs/vitepress/blob/97f9469b6d4eb7ba9de9a1111986581d1f704ec3/src/client/theme-default/composables/outline.ts#L4
-import { getScrollOffset } from 'vitepress'
+import { useData } from 'vitepress'
 import { onMounted, onUpdated } from 'vue'
+
+import { getScrollOffset } from '../utils/scroll-offset'
 
 export interface Header {
   /**
@@ -48,7 +50,9 @@ export function resolveTitle(theme: DefaultTheme.Config) {
     (typeof theme.outline === 'object'
       && !Array.isArray(theme.outline)
       && theme.outline.label)
-    || theme.outlineTitle
+    // NOTICE: `outlineTitle` was dropped in VitePress 2.0.0-alpha.21 in favor of `outline.label`;
+    // it is still read for sites on earlier alphas.
+    || (theme as { outlineTitle?: string }).outlineTitle
     || 'On this page'
   )
 }
@@ -100,7 +104,10 @@ export function resolveHeaders(
   const levelsRange
     = (typeof range === 'object' && !Array.isArray(range)
       ? range.level
-      : range) || 2
+      : range)
+    // NOTICE: DocOutline renders `page.headers`, which VitePress collects for h2 and h3 by default
+    // (`markdown.headers.level`). Tracking only h2 here would mark the h2 above an h3 as active.
+    || [2, 3]
 
   const [high, low]: [number, number]
     = typeof levelsRange === 'number'
@@ -144,6 +151,7 @@ export function useActiveAnchor(
   container: Ref<HTMLElement>,
   marker: Ref<HTMLElement>,
 ) {
+  const { site } = useData()
   const onScroll = throttleAndDebounce(setActiveLink, 100)
 
   let prevActiveLink: HTMLAnchorElement | null = null
@@ -195,7 +203,7 @@ export function useActiveAnchor(
     // find the last header above the top of viewport
     let activeLink: string | null = null
     for (const { link, top } of headers) {
-      if (top > scrollY + getScrollOffset() + 4) {
+      if (top > scrollY + getScrollOffset(site.value) + 4) {
         break
       }
       activeLink = link

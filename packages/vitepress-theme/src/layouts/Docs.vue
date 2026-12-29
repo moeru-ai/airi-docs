@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DefaultTheme } from 'vitepress/theme'
+import type { SidebarItem } from '../config'
 
 import { Icon } from '@iconify/vue'
 import { AnimatePresence, Motion } from 'motion-v'
@@ -41,7 +41,7 @@ function normalizeDocumentPath(value: string): string {
   return withoutTrailingSlash || '/'
 }
 
-const sidebar = computed(() => theme.value.sidebar as DefaultTheme.SidebarItem[])
+const sidebar = computed(() => theme.value.sidebar as SidebarItem[])
 const activeSection = computed(() => {
   const currentPath = normalizeDocumentPath(path.value)
 

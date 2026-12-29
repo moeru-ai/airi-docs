@@ -4,7 +4,7 @@ import { useMediaQuery } from '@vueuse/core'
 import { dirname } from 'pathe'
 import { DropdownMenuContent, DropdownMenuItem, DropdownMenuPortal, DropdownMenuRoot, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger, Separator } from 'reka-ui'
 import { useData, useRoute } from 'vitepress'
-import { ref, toRefs, watch } from 'vue'
+import { computed, ref, toRefs, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import DropdownMenu from './DropdownMenu.vue'
@@ -18,6 +18,8 @@ const { theme, site } = useData()
 const { t } = useI18n()
 
 const isPopoverOpen = ref(false)
+/** A single-language site has nothing to switch to, so the language menus stay hidden. */
+const hasLanguageChoice = computed(() => Object.keys(site.value.locales).length > 1)
 
 watch(path, () => {
   isPopoverOpen.value = false
@@ -81,7 +83,7 @@ function isNavLinkActive(link: string, path: string) {
       orientation="vertical"
     />
 
-    <NavbarLanguage />
+    <NavbarLanguage v-if="hasLanguageChoice" />
 
     <div flex="~ row items-center justify-between gap-3">
       <MotionToggle />
@@ -210,7 +212,7 @@ function isNavLinkActive(link: string, path: string) {
               </DropdownMenuItem>
             </div>
 
-            <div class="mt-2 flex items-center justify-between text-sm">
+            <div v-if="hasLanguageChoice" class="mt-2 flex items-center justify-between text-sm">
               <DropdownMenuItem
                 as-child
                 @select.prevent
