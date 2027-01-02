@@ -13,6 +13,7 @@ import { defineConfig } from 'vitepress'
 import { webLive } from './constants'
 import { teamMembers } from './contributors'
 import { commitURLOf, gitAuthors, repoURLOf } from './git-changelog'
+import { cjkFont } from './plugins/cjk-font'
 import { airiVersion } from './version'
 import {
   discord,
@@ -990,6 +991,8 @@ export default defineConfig<ThemeConfig>({
     ssr: { noExternal: ['@proj-airi/ui'] },
     plugins: [
       unocss(),
+      // LXGW 975 Yuan SC subsetted to characters used on Simplified Chinese pages.
+      cjkFont(),
       themeVitePlugins({
         gitChangelog: {
           repoURL: repoURLOf,
