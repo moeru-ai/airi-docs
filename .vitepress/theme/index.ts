@@ -18,8 +18,11 @@ export default createTheme({
   authors: (authorsData as unknown as { data: PageAuthors[] }).data,
   blogPosts,
   enhanceApp() {
-    if (!import.meta.env.SSR && import.meta.env.PROD) {
-      import('../modules/posthog').catch(() => {})
+    if (!import.meta.env.SSR) {
+      import('virtual:cjk-font')
+      if (import.meta.env.PROD) {
+        import('../modules/posthog').catch(() => {})
+      }
     }
   },
 })

@@ -57,6 +57,9 @@ catalogs:
     '@proj-airi/chromatic':
       specifier: ^1.1.4
       version: 1.1.4
+    '@proj-airi/font-lxgw-975yuan':
+      specifier: ^0.17.0
+      version: 0.17.0
     '@proj-airi/ui':
       specifier: 0.14.1
       version: 0.14.1
@@ -85,8 +88,8 @@ catalogs:
       specifier: ^14.4.0
       version: 14.4.0
     allo-font:
-      specifier: ^1.0.3
-      version: 1.0.3
+      specifier: ^1.2.5
+      version: 1.2.5
     animejs:
       specifier: ^4.5.0
       version: 4.5.0
@@ -132,6 +135,9 @@ catalogs:
     reka-ui:
       specifier: ^2.10.3
       version: 2.11.0
+    subset-font:
+      specifier: ^2.10.0
+      version: 2.10.0
     tinyglobby:
       specifier: ^0.2.17
       version: 0.2.17
@@ -201,7 +207,7 @@ importers:
         version: 14.4.0(vue@3.5.43(typescript@6.0.3))
       allo-font:
         specifier: 'catalog:'
-        version: 1.0.3
+        version: 1.2.5
       animejs:
         specifier: 'catalog:'
         version: 4.5.0
@@ -245,6 +251,9 @@ importers:
       '@napi-rs/image':
         specifier: 'catalog:'
         version: 1.15.0
+      '@proj-airi/font-lxgw-975yuan':
+        specifier: 'catalog:'
+        version: 0.17.0
       '@types/hast':
         specifier: ^3.0.5
         version: 3.0.5
@@ -272,6 +281,9 @@ importers:
       oxc-minify:
         specifier: 'catalog:'
         version: 0.146.0
+      subset-font:
+        specifier: 'catalog:'
+        version: 2.10.0
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -340,7 +352,7 @@ importers:
         version: 14.4.0(vue@3.5.43(typescript@6.0.3))
       allo-font:
         specifier: 'catalog:'
-        version: 1.0.3
+        version: 1.2.5
       colorjs.io:
         specifier: 'catalog:'
         version: 0.7.1
@@ -1520,6 +1532,9 @@ packages:
   '@proj-airi/chromatic@1.1.4':
     resolution: {integrity: sha512-r4MzGzCWx1arbgDtzLY3a0PoWy/OrAy4OKJWMVBOsPf2WW7nsZ9kvD6p4CBYeC7MBYTxRPL2tDcjYGR8YPH+fQ==}
 
+  '@proj-airi/font-lxgw-975yuan@0.17.0':
+    resolution: {integrity: sha512-fxvzPu167gFYBDUVWW9IOU5kM5PTsi9YwVi0PLg3yw6Q4dMH8URDu+XZTxZQRUYLGxYCHsCWV7/TABfoloGHhw==}
+
   '@proj-airi/ui@0.14.1':
     resolution: {integrity: sha512-moYrLWmtabj0sY8VXqpyqWKgCyQYyPU5m8XGKWZuUcBjG5HSIDRjdOA2DW89hEt2ooMdZVIg3jzizuGiec5BkQ==}
 
@@ -2213,8 +2228,8 @@ packages:
   alien-signals@3.2.1:
     resolution: {integrity: sha512-I8FjmltrfnDFoZedi5CG8DghVYNhzb/Ijluz7tCSJH0xpd0484Kowhbb1XDYOxfJpU1p5wnM2X54dA+IfGyD1g==}
 
-  allo-font@1.0.3:
-    resolution: {integrity: sha512-h1u1ukonlmfTYSRc+MPvrjJU/p12A5xmzXIw5YQXf1/VGNi00cnPJfTf1AxYZOHzXRxK2pBLV7GgxtOm7/f+DQ==}
+  allo-font@1.2.5:
+    resolution: {integrity: sha512-hoSYcoFJorHiFsGQHN3puTRe6QFKairuTrdNZVggy188wk4CrisJQSzl6NzUqzaxfAFP23361kl/1WcA3kujug==}
 
   animejs@4.5.0:
     resolution: {integrity: sha512-NQimYX+lz8WaXonGS9zVVoviCIAjONeJayxacUditaivYLqyXgGjFKjuyl0aUUhFKm5MriX9ty1TGovNzoJQWA==}
@@ -2848,6 +2863,9 @@ packages:
   focus-trap@8.2.3:
     resolution: {integrity: sha512-LTNHZwcFM7bSdU1cG1ExoaTEzoGmdjw+EzDotolZmLTCbm0ll2k6J3NL+WfqP14nGLxAp+XDJgwlT2DtNhcukA==}
 
+  fontverter@2.1.0:
+    resolution: {integrity: sha512-UhH5aYymXL1bM8V5CA88V+aUe5Ypxu810AYjepQpdk5mLb8SA3xs+HeSr/vUkhEBL9oLhWCx7ezuge6/mqpT0A==}
+
   format@0.2.2:
     resolution: {integrity: sha512-wzsgA6WOq+09wrU1tsJ09udeR/YZRaeArL9e1wPbFg3GG2yDnC2ldKpxs4xunpFF9DgqCqOIra3bc1HWrJ37Ww==}
     engines: {node: '>=0.4.x'}
@@ -2918,6 +2936,9 @@ packages:
   gzip-size@6.0.0:
     resolution: {integrity: sha512-ax7ZYomf6jqPTQ4+XCpUGyXKHk5WweS+e05MBO4/y3WJ5RkmPXNKvX+bx1behVILVwr6JSQvZAku021CHPXG3Q==}
     engines: {node: '>=10'}
+
+  harfbuzzjs@1.6.4:
+    resolution: {integrity: sha512-T/PyfhVt1gGR2Tkf5KJUj1DQFkVBXHw552lS1iLEEDhV1Lukb3eq1pk2ov85kgbT2YUiZtJBTak9w+M7YgzUEQ==}
 
   hashery@1.5.1:
     resolution: {integrity: sha512-iZyKG96/JwPz1N55vj2Ie2vXbhu440zfUfJvSwEqEbeLluk7NnapfGqa7LH0mOsnDxTF85Mx8/dyR6HfqcbmbQ==}
@@ -3485,6 +3506,9 @@ packages:
   package-manager-detector@1.9.0:
     resolution: {integrity: sha512-zAMfbta9nPA8AKkA4WdmNAT8R8s6Dk0/xwPsqNnRidMFcLo1YkLuPDTgs2f64XdzS8vbLNnoJ+uUIkgbz7oRHA==}
 
+  pako@1.0.11:
+    resolution: {integrity: sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==}
+
   parse-gitignore@2.0.0:
     resolution: {integrity: sha512-RmVuCHWsfu0QPNW+mraxh/xjQVw/lhUCUru8Zni3Ctq3AoMhpDTq0OVdKS6iesd6Kqb7viCV3isAL43dciOSog==}
     engines: {node: '>=14'}
@@ -3778,6 +3802,9 @@ packages:
   strip-indent@4.1.1:
     resolution: {integrity: sha512-SlyRoSkdh1dYP0PzclLE7r0M9sgbFKKMFXpFRUMNuKhQSbC6VQIGzq3E0qsfvGJaUFJPGv6Ws1NZ/haTAjfbMA==}
     engines: {node: '>=12'}
+
+  subset-font@2.10.0:
+    resolution: {integrity: sha512-aXgsM9K4JxDzZtCE7YaYsFGDaMwok6mwDi0yyAFelpA5UwX7DAAk/UgDVxIIHBf1mt3aGLf4EWtcetEHMl82Ww==}
 
   synckit@0.11.13:
     resolution: {integrity: sha512-eNRKgb3z66Yp3D2CixVujOUvXLFUTij/zVnV8KRyvFdQwpz7I5DS8UfRkTeLzb64u+dkzDSdelE24izu+zSSUg==}
@@ -4145,6 +4172,10 @@ packages:
       typescript:
         optional: true
 
+  wawoff2@2.0.1:
+    resolution: {integrity: sha512-r0CEmvpH63r4T15ebFqeOjGqU4+EgTx4I510NtK35EMciSdcTxCw3Byy3JnBonz7iyIFZ0AbVo0bbFpEVuhCYA==}
+    hasBin: true
+
   web-vitals@6.2.1:
     resolution: {integrity: sha512-rLcLXA2sx6+9dE88NHFubwTtGxpK4yYBLj6qHPdFoCaLr0cXGb4efOqtKLlm4loGA4OEKHIQKMKzZkKyOh5ctw==}
 
@@ -4158,6 +4189,9 @@ packages:
     resolution: {integrity: sha512-BLI3Tl1TW3Pvl70l3yq3Y64i+awpwXqsGBYWkkqMtnbXgrMD+yj7rhW0kuEDxzJaYXGjEW5ogapKNMEKNMjibA==}
     engines: {node: '>= 8'}
     hasBin: true
+
+  woff2sfnt-sfnt2woff@1.0.0:
+    resolution: {integrity: sha512-edK4COc1c1EpRfMqCZO1xJOvdUtM5dbVb9iz97rScvnTevqEB3GllnLWCmMVp1MfQBdF1DFg/11I0rSyAdS4qQ==}
 
   word-wrap@1.2.5:
     resolution: {integrity: sha512-BN22B5eaMMI9UMtjrGd5g5eCYPpCPDUy0FJXbYsaT5zYxjFOckS53SQDE3pWkVoWpHXVb3BrYcEN4Twa55B5cA==}
@@ -5051,6 +5085,8 @@ snapshots:
     dependencies:
       culori: 4.0.2
 
+  '@proj-airi/font-lxgw-975yuan@0.17.0': {}
+
   '@proj-airi/ui@0.14.1(patch_hash=6b3076bdb4a8f3e697cf37abf4fcb6aaa9833efe5918aaf086ec8ee5658d8038)(typescript@6.0.3)':
     dependencies:
       '@moeru/std': 0.1.0-beta.17
@@ -5725,7 +5761,7 @@ snapshots:
 
   alien-signals@3.2.1: {}
 
-  allo-font@1.0.3: {}
+  allo-font@1.2.5: {}
 
   animejs@4.5.0: {}
 
@@ -6422,6 +6458,11 @@ snapshots:
     dependencies:
       tabbable: 6.5.0
 
+  fontverter@2.1.0:
+    dependencies:
+      wawoff2: 2.0.1
+      woff2sfnt-sfnt2woff: 1.0.0
+
   format@0.2.2: {}
 
   framer-motion@14.0.0:
@@ -6485,6 +6526,8 @@ snapshots:
   gzip-size@6.0.0:
     dependencies:
       duplexer: 0.1.2
+
+  harfbuzzjs@1.6.4: {}
 
   hashery@1.5.1:
     dependencies:
@@ -7279,6 +7322,8 @@ snapshots:
 
   package-manager-detector@1.9.0: {}
 
+  pako@1.0.11: {}
+
   parse-gitignore@2.0.0: {}
 
   parse-imports-exports@0.2.4:
@@ -7563,6 +7608,12 @@ snapshots:
   strip-final-newline@4.0.0: {}
 
   strip-indent@4.1.1: {}
+
+  subset-font@2.10.0:
+    dependencies:
+      fontverter: 2.1.0
+      harfbuzzjs: 1.6.4
+      p-limit: 3.1.0
 
   synckit@0.11.13:
     dependencies:
@@ -7884,6 +7935,10 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
+  wawoff2@2.0.1:
+    dependencies:
+      argparse: 2.0.1
+
   web-vitals@6.2.1: {}
 
   web-vitals@6.2.3: {}
@@ -7893,6 +7948,10 @@ snapshots:
   which@2.0.2:
     dependencies:
       isexe: 2.0.0
+
+  woff2sfnt-sfnt2woff@1.0.0:
+    dependencies:
+      pako: 1.0.11
 
   word-wrap@1.2.5: {}
 
