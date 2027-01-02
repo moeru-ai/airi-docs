@@ -4,6 +4,7 @@ import type { ThemeConfig } from '@proj-airi/vitepress-theme'
 
 import { posix } from 'node:path'
 import { env } from 'node:process'
+import { fileURLToPath } from 'node:url'
 
 import unocss from 'unocss/vite'
 
@@ -14,6 +15,7 @@ import { webLive } from './constants'
 import { teamMembers } from './contributors'
 import { commitURLOf, gitAuthors, repoURLOf } from './git-changelog'
 import { cjkFont } from './plugins/cjk-font'
+import { ogImage as createOgImage } from './plugins/og-image'
 import { airiVersion } from './version'
 import {
   discord,
@@ -28,6 +30,15 @@ import {
   sponsor,
   x,
 } from './meta'
+
+const srcDir = fileURLToPath(new URL('../content/', import.meta.url))
+const og = createOgImage({
+  siteURL: env.DOCS_SITE_URL || ogUrl,
+  fallbackImage: ogImage,
+  fallbackTitle: projectName,
+  fallbackDescription: projectDescription,
+  srcDir,
+})
 
 function withBase(url: string) {
   return env.BASE_URL
@@ -52,15 +63,8 @@ export default defineConfig<ThemeConfig>({
     ['meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }],
     ['meta', { name: 'author', content: `${teamMembers.map(c => c.name).join(', ')} and ${projectName} contributors` }],
     ['meta', { name: 'keywords', content: '' }],
-    ['meta', { property: 'og:title', content: projectName }],
     ['meta', { property: 'og:site_name', content: projectName }],
-    ['meta', { property: 'og:image', content: ogImage }],
-    ['meta', { property: 'og:description', content: projectDescription }],
     ['meta', { property: 'og:url', content: ogUrl }],
-    ['meta', { name: 'twitter:title', content: projectName }],
-    ['meta', { name: 'twitter:description', content: projectDescription }],
-    ['meta', { name: 'twitter:image', content: ogImage }],
-    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['link', { rel: 'mask-icon', href: '/logo.svg', color: '#ffffff' }],
     ['script', {}, `
       ;(function () {
@@ -970,6 +974,8 @@ export default defineConfig<ThemeConfig>({
   srcDir: 'content',
   appearance: 'dark',
   markdown: themeMarkdownOptions(),
+  transformHead: og.transformHead,
+  buildEnd: og.buildEnd,
   /** Limit the language menu to the translations available for each Lite document. */
   transformPageData(pageData) {
     transformPageData(pageData)
