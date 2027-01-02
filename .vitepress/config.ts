@@ -13,6 +13,7 @@ import { defineConfig } from 'vitepress'
 import { webLive } from './constants'
 import { teamMembers } from './contributors'
 import { commitURLOf, gitAuthors, repoURLOf } from './git-changelog'
+import { glossaryTags } from './markdown/glossary'
 import { airiVersion } from './version'
 import {
   discord,
@@ -27,6 +28,8 @@ import {
   sponsor,
   x,
 } from './meta'
+
+const themeMarkdown = themeMarkdownOptions()
 
 function withBase(url: string) {
   return env.BASE_URL
@@ -968,7 +971,13 @@ export default defineConfig<ThemeConfig>({
   },
   srcDir: 'content',
   appearance: 'dark',
-  markdown: themeMarkdownOptions(),
+  markdown: {
+    ...themeMarkdown,
+    config(md) {
+      themeMarkdown.config?.(md)
+      md.use(glossaryTags)
+    },
+  },
   /** Limit the language menu to the translations available for each Lite document. */
   transformPageData(pageData) {
     transformPageData(pageData)

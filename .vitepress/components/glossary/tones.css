@@ -1,0 +1,22 @@
+/*
+ * Glossary term tones as CSS variables.
+ *   --airi-tone       accent hue for subtle tints and outlines
+ *   --airi-tone-text  accessible text color (700 on light, 300 on dark)
+ */
+.airi-tone-surface { --airi-tone: #0ea5e9; --airi-tone-text: #0369a1; }
+.airi-tone-module { --airi-tone: #8b5cf6; --airi-tone-text: #6d28d9; }
+.airi-tone-provider { --airi-tone: #f59e0b; --airi-tone-text: #b45309; }
+.airi-tone-character { --airi-tone: #ec4899; --airi-tone-text: #be185d; }
+.airi-tone-model { --airi-tone: #06b6d4; --airi-tone-text: #0e7490; }
+.airi-tone-audio { --airi-tone: #10b981; --airi-tone-text: #047857; }
+.airi-tone-integration { --airi-tone: #6366f1; --airi-tone-text: #4338ca; }
+.airi-tone-tech { --airi-tone: #737373; --airi-tone-text: #404040; }
+
+.dark .airi-tone-surface { --airi-tone-text: #7dd3fc; }
+.dark .airi-tone-module { --airi-tone-text: #c4b5fd; }
+.dark .airi-tone-provider { --airi-tone-text: #fcd34d; }
+.dark .airi-tone-character { --airi-tone-text: #f9a8d4; }
+.dark .airi-tone-model { --airi-tone-text: #67e8f9; }
+.dark .airi-tone-audio { --airi-tone-text: #6ee7b7; }
+.dark .airi-tone-integration { --airi-tone-text: #a5b4fc; }
+.dark .airi-tone-tech { --airi-tone-text: #d4d4d4; }
