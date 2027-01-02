@@ -3,30 +3,48 @@ title: Provider configuration guide
 description: Configure Chat, Vision, Speech, Transcription, and Artistry providers for Project AIRI
 ---
 
-To chat with AIRI, configure at least one Chat provider and chat model. Speech synthesis (TTS) adds voice output, while automatic speech recognition (ASR/STT) adds microphone input. Voice input and output are optional and can be configured independently.
+To chat with AIRI, configure at least one Chat <AiriProvider /> and select a chat model in <AiriConsciousness />. Speech synthesis (<TechTTS />) adds voice output, while automatic speech recognition (<TechASR />) adds microphone input. Voice input and output are optional and can be configured independently.
 
 ## Configure the minimum required setup
 
-1. Open AIRI's **Settings → Providers**.
-2. Select a provider in the **Chat** category, enter its credentials, and complete the available verification.
-3. Open **Settings → Modules → Consciousness** and select the provider and model you configured.
-4. Send a message to confirm that AIRI can reply.
+<Steps>
+<Step title="Open Provider settings" icon="i-lucide-plug">
 
-After Chat is working, add voice input or output as needed:
+Open AIRI's **Settings → Providers** to manage credentials for your services.
+
+</Step>
+<Step title="Configure a Chat provider" icon="i-lucide-key-round">
+
+Select a <AiriProvider /> in the **Chat** category, enter its credentials, and complete verification.
+
+</Step>
+<Step title="Bind a model in Consciousness" icon="i-lucide-brain">
+
+Open **Settings → Modules →** <AiriConsciousness /> and pick the provider and model you configured.
+
+</Step>
+<Step title="Send a test message" icon="i-lucide-message-circle">
+
+Send a message in chat to confirm AIRI replies as expected.
+
+</Step>
+</Steps>
+
+After Chat is working, add voice, vision, or search capabilities as needed:
 
 * **[General Instructions](./common.md)**: Understand the configuration process, field meanings, verification results and FAQs.
-* **[Configure Chat Model](./llm.md)**: Configure LLM and select the model in Consciousness.
-* **[Configure Speech Input and Output](./audio.md)**: Configure TTS and ASR/STT and enable them in **Modules → Speech** and **Modules → Hearing**.
-* **[Configure Visual Understanding](./vision.md)**: Configure a separate Vision provider and select an image-capable model.
+* **[Configure Chat Model](./llm.md)**: Configure an LLM and select the model in <AiriConsciousness />.
+* **[Configure Speech Input and Output](./audio.md)**: Configure <TechTTS /> and <TechASR /> and enable them in <AiriSpeech /> and <AiriHearing />.
+* **[Configure Visual Understanding](./vision.md)**: Configure a separate <AiriVision /> provider and select an image-capable model.
 * **[Configure Web Search](./web-search.md)**: Use Tavily to let AIRI search the Internet for the latest information when needed.
-* **Providers**: Expand **Providers** in the sidebar and select **Chat**, **Vision**, **Speech**, **Transcription**, or **Artistry**. Provider pages save credentials; module pages select which provider and model AIRI actively uses.
+* **Providers vs. Modules**: Expand **Providers** in the sidebar to save credentials per <AiriProvider />, then choose which provider and model each <AiriModule /> actively uses.
 
 > [!TIP]
 > Configure Chat first if you want to verify the basic setup. Add TTS and ASR afterward to isolate any voice-configuration problems.
 
 ## Additional setup
 
-After configuring a provider, you can also change AIRI's theme or switch its display model. The current model selector supports Live2D, Spine, VRM, MMD, and Tachie.
+After configuring a provider, you can also change AIRI's theme or switch its display model. The current model selector supports <TechLive2D />, <TechSpine />, <TechVRM />, <TechMMD />, and Tachie.
 
 <video autoplay loop muted playsinline preload="metadata" poster="/assets/tutorial-basic-open-settings-poster.avif">
  <source src="/assets/tutorial-basic-open-settings.mp4" type="video/mp4">

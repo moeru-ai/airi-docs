@@ -9,7 +9,7 @@ Think of us as
 
 - open source re-creation of [Neuro-sama](https://www.youtube.com/@Neurosama)
 - open source alternative to [Grok Companion](https://news.ycombinator.com/item?id=44566355)
-- a Live2D, VRM (3D), and role playing with gaming, and application
+- a <TechLive2D />, <TechVRM /> (3D), and role playing with gaming, and application
 awareness specialized [SillyTavern](https://github.com/SillyTavern/SillyTavern)
 alternative.
 
@@ -36,60 +36,40 @@ Therefore, this project, AIRI, offers another possibility here:
 
 ## Getting started
 
-We do support both Web and Desktop.
+We support both the <AiriWeb /> and <AiriTamagotchi /> editions.
 
-<div flex gap-2 w-full justify-center text-xl>
-  <div w-full flex flex-col items-center gap-2 border="2 solid gray-500/10" rounded-lg px-2 pt-6 pb-4>
-    <div flex items-center gap-2 text-5xl>
-      <div i-lucide:app-window />
-    </div>
-    <span>Web</span>
-    <a href="https://airi.moeru.ai/" target="_blank" decoration-none class="text-primary-900 dark:text-primary-400 text-base not-prose bg-primary-400/10 dark:bg-primary-600/10 block px-4 py-2 rounded-lg active:scale-95 transition-all duration-200 ease-in-out">
-      Open
-    </a>
-  </div>
-  <div w-full flex flex-col items-center gap-2 border="2 solid gray-500/10" rounded-lg px-2 pt-6 pb-4>
-    <div flex items-center gap-2 text-5xl>
-      <div i-lucide:laptop />
-      /
-      <div i-lucide:computer />
-    </div>
-    <span>Desktop</span>
-    <a href="https://github.com/moeru-ai/airi/releases/latest" target="_blank" decoration-none class="text-primary-900 dark:text-primary-400 text-base not-prose bg-primary-400/10 dark:bg-primary-600/10 block px-4 py-2 rounded-lg active:scale-95 transition-all duration-200 ease-in-out">
-      Download
-    </a>
-  </div>
-</div>
+<Cards>
+<Card icon="i-lucide-app-window" title="Web Version" link="https://airi.moeru.ai/" :badges="['Try Live']">
 
-The web version offers easy access from anywhere, even on mobile devices.
-Desktop suits for more advanced usage such as VTuber streaming, computer use
-and accessing to local LLMs where you don't need to pay for massive amount
-of tokens for running AIRI.
+Open directly in your browser on desktop or mobile with zero installation.
 
-<div flex gap-2 w-full flex-col justify-center text-base>
-  <a href="../manual/tamagotchi/" w-full flex items-center gap-2 border="2 solid gray-500/10" rounded-lg px-4 py-2>
-    <div w-full flex items-center gap-2>
-      <div flex items-center gap-2 text-2xl>
-        <div i-lucide:laptop />
-      </div>
-      <span>Desktop</span>
-    </div>
-    <div decoration-none class="text-gray-900 dark:text-gray-200 text-base not-prose rounded-lg active:scale-95 transition-all duration-200 ease-in-out text-nowrap">
-      How to use?
-    </div>
-  </a>
-  <a href="../manual/web/" w-full flex items-center gap-2 border="2 solid gray-500/10" rounded-lg px-4 py-2>
-    <div w-full flex items-center gap-2>
-      <div flex items-center gap-2 text-2xl>
-        <div i-lucide:app-window />
-      </div>
-      <span>Web</span>
-    </div>
-    <div class="text-gray-900 dark:text-gray-200 text-base not-prose rounded-lg active:scale-95 transition-all duration-200 ease-in-out text-nowrap">
-      How to use?
-    </div>
-  </a>
-</div>
+</Card>
+<Card icon="i-lucide-laptop" title="Desktop Version" link="https://github.com/moeru-ai/airi/releases/latest" :badges="['Download']">
+
+Pin AIRI to your desktop with click-through, fade-on-hover, VTuber streaming, and local LLMs such as <TechOllama plain />.
+
+</Card>
+</Cards>
+
+## Next steps
+
+<Cards>
+<Card icon="i-lucide-laptop" title="Desktop Quick Start" link="../manual/tamagotchi/">
+
+Install, onboard, and use Controls Island, fade-on-hover, and window controls.
+
+</Card>
+<Card icon="i-lucide-app-window" title="Web Quick Start" link="../manual/web/">
+
+Start chatting in your browser and connect your first model provider.
+
+</Card>
+<Card icon="i-lucide-sliders-horizontal" title="Provider Configuration" link="../manual/config/">
+
+Configure Chat, Speech, Hearing, and Vision providers and modules.
+
+</Card>
+</Cards>
 
 ## Contributing
 

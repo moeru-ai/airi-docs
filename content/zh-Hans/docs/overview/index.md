@@ -9,7 +9,7 @@ Project AIRI 是一个开源的 AI VTuber / 数字伙伴项目。你可以把它
 
 - 受 [Neuro-sama](https://www.youtube.com/@Neurosama) 启发的开源复刻方向；
 - [Grok Companion](https://news.ycombinator.com/item?id=44566355) 这类数字陪伴产品的开源替代方案；
-- 一个不只聊天，还支持 Live2D、VRM、语音、角色卡、游戏智能体和应用上下文感知的 [SillyTavern](https://github.com/SillyTavern/SillyTavern)（酒馆）延伸。
+- 一个不只聊天，还支持 <TechLive2D />、<TechVRM />、语音、<AiriCharacterCard />、游戏智能体和应用上下文感知的 [SillyTavern](https://github.com/SillyTavern/SillyTavern)（酒馆）延伸。
 
 如果你想要的只是一个聊天机器人，Character.ai、JanitorAI、SillyTavern 已经能覆盖很多场景。AIRI 想推进的是另一件事：让一个虚拟角色真正「住」进你的电脑、浏览器或移动设备里，能说话、能听见、能显示自己的身体，也能逐步接入游戏、直播、Discord、Telegram、MCP 工具和本地模型。
 
@@ -42,61 +42,40 @@ Project AIRI 是一个开源的 AI VTuber / 数字伙伴项目。你可以把它
 
 ## 开始使用
 
-目前最容易上手的是网页端和桌面端。
+目前最容易上手的是 <AiriWeb /> 和 <AiriTamagotchi />。
 
-<div flex gap-2 w-full justify-center text-xl>
-  <div w-full flex flex-col items-center gap-2 border="2 solid gray-500/10" rounded-lg px-2 pt-6 pb-4>
-    <div flex items-center gap-2 text-5xl>
-      <div i-lucide:app-window />
-    </div>
-    <span>网页端</span>
-    <a href="https://airi.moeru.ai/" target="_blank" decoration-none class="text-primary-900 dark:text-primary-400 text-base not-prose bg-primary-400/10 dark:bg-primary-600/10 block px-4 py-2 rounded-lg active:scale-95 transition-all duration-200 ease-in-out">
-      打开
-    </a>
-  </div>
-  <div w-full flex flex-col items-center gap-2 border="2 solid gray-500/10" rounded-lg px-2 pt-6 pb-4>
-    <div flex items-center gap-2 text-5xl>
-      <div i-lucide:laptop />
-      /
-      <div i-lucide:computer />
-    </div>
-    <span>桌面端</span>
-    <a href="https://github.com/moeru-ai/airi/releases/latest" target="_blank" decoration-none class="text-primary-900 dark:text-primary-400 text-base not-prose bg-primary-400/10 dark:bg-primary-600/10 block px-4 py-2 rounded-lg active:scale-95 transition-all duration-200 ease-in-out">
-      下载
-    </a>
-  </div>
-</div>
+<Cards>
+<Card icon="i-lucide-app-window" title="网页端" link="https://airi.moeru.ai/" :badges="['立即体验']">
 
-**网页端** 适合快速体验。打开浏览器，配置模型提供商和 API Key，就可以开始和 AIRI 对话。它也适合在移动设备上访问，或者用来体验 PWA 与浏览器内能力。
+打开浏览器即可配置服务商并开始对话，适合快速体验、PWA 与移动设备访问。
 
-**桌面端** 适合长期使用和更完整的桌宠体验。它基于 Electron，可以让 AIRI 以 Live2D / VRM 模型常驻桌面，并提供系统托盘、窗口穿透、悬停淡化、本地模型接入、插件调试和更多实验功能。
+</Card>
+<Card icon="i-lucide-laptop" title="桌面端" link="https://github.com/moeru-ai/airi/releases/latest" :badges="['下载']">
+
+基于 Electron 常驻桌面，支持 <TechLive2D plain /> / <TechVRM plain /> 模型、窗口穿透、悬停淡化、系统托盘与 <TechOllama plain /> 本地模型。
+
+</Card>
+</Cards>
 
 **移动端**（`stage-pocket`）正在开发中，基于 Capacitor 复用 Web 舞台能力。现阶段如果你只是想在手机上尝试，优先使用网页端。
 
-<div flex gap-2 w-full flex-col justify-center text-base>
-  <a href="../manual/tamagotchi/" w-full flex items-center gap-2 border="2 solid gray-500/10" rounded-lg px-4 py-2>
-    <div w-full flex items-center gap-2>
-      <div flex items-center gap-2 text-2xl>
-        <div i-lucide:laptop />
-      </div>
-      <span>桌面端</span>
-    </div>
-    <div decoration-none class="text-gray-900 dark:text-gray-200 text-base not-prose rounded-lg active:scale-95 transition-all duration-200 ease-in-out text-nowrap">
-      如何使用？
-    </div>
-  </a>
-  <a href="../manual/web/" w-full flex items-center gap-2 border="2 solid gray-500/10" rounded-lg px-4 py-2>
-    <div w-full flex items-center gap-2>
-      <div flex items-center gap-2 text-2xl>
-        <div i-lucide:app-window />
-      </div>
-      <span>网页端</span>
-    </div>
-    <div class="text-gray-900 dark:text-gray-200 text-base not-prose rounded-lg active:scale-95 transition-all duration-200 ease-in-out text-nowrap">
-      如何使用？
-    </div>
-  </a>
-</div>
+<Cards>
+<Card icon="i-lucide-laptop" title="桌面端快速开始" link="../manual/tamagotchi/">
+
+了解安装、首次引导、控制岛、悬停淡化与窗口调节方式。
+
+</Card>
+<Card icon="i-lucide-app-window" title="网页端快速开始" link="../manual/web/">
+
+在浏览器中快速完成模型连接并开始与 AIRI 对话。
+
+</Card>
+<Card icon="i-lucide-sliders-horizontal" title="服务商配置指南" link="../manual/config/">
+
+配置聊天、发声、听觉与视觉服务商并在对应模块中启用。
+
+</Card>
+</Cards>
 
 ## 给开发者
 

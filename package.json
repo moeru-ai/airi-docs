@@ -38,6 +38,7 @@
     "posthog-js": "catalog:",
     "reka-ui": "catalog:",
     "uncrypto": "catalog:",
+    "vaul-vue": "catalog:",
     "vue": "catalog:",
     "vue-i18n": "catalog:"
   },
