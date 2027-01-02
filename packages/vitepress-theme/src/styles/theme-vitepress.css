@@ -363,6 +363,60 @@ article.docs-article .custom-block {
   background-color: hsl(var(--background));
 }
 
+/*
+ * Keep code block and list spacing compact inside `.custom-block`, and remove trailing
+ * bottom margins on the last child path of padded containers (`.custom-block`, `<details>`,
+ * `<blockquote>`) so they do not stack extra whitespace on top of the container's own padding.
+ */
+.docs-article .custom-block:not(details) div[class*='language-'] {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.docs-article .custom-block:not(details) div[class*='language-'] > pre.shiki {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.docs-article .custom-block:not(details) > :is(ul, ol) {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.docs-article .custom-block:not(details) > :last-child,
+.docs-article .custom-block:not(details) > :is(ul, ol):last-child > li:last-child,
+.docs-article .custom-block:not(details) > :is(ul, ol):last-child > li:last-child > :last-child,
+.docs-article .custom-block:not(details) > :is(ul, ol):last-child > li:last-child > div[class*='language-']:last-child > pre.shiki,
+.docs-article .custom-block:not(details) > div[class*='language-']:last-child > pre.shiki,
+.docs-article .custom-block:not(details) > .vp-code-group:last-child div[class*='language-'] > pre.shiki {
+  margin-bottom: 0;
+}
+
+.docs-article details:not(.custom-block) > :last-child,
+.docs-article details:not(.custom-block) > :is(ul, ol):last-child > li:last-child,
+.docs-article details:not(.custom-block) > :is(ul, ol):last-child > li:last-child > :last-child,
+.docs-article details:not(.custom-block) > :is(ul, ol):last-child > li:last-child > div[class*='language-']:last-child > pre.shiki,
+.docs-article details:not(.custom-block) > div[class*='language-']:last-child > pre.shiki {
+  margin-bottom: 0;
+}
+
+.docs-article details.custom-block > :is(ul, ol):last-child > li:last-child,
+.docs-article details.custom-block > :is(ul, ol):last-child > li:last-child > :last-child,
+.docs-article details.custom-block > :is(ul, ol):last-child > li:last-child > div[class*='language-']:last-child > pre.shiki,
+.docs-article details.custom-block > div[class*='language-']:last-child > pre.shiki {
+  margin-bottom: 0;
+}
+
+.docs-article blockquote > :first-child {
+  margin-top: 0;
+}
+
+.docs-article blockquote > :last-child,
+.docs-article blockquote > :is(ul, ol):last-child > li:last-child,
+.docs-article blockquote > :is(ul, ol):last-child > li:last-child > :last-child {
+  margin-bottom: 0;
+}
+
 pre.shiki.shiki-themes.catppuccin-latte.catppuccin-mocha {
   background-color: #f6f9ff;
 }
