@@ -28,6 +28,9 @@
   --input: 240 5.9% 90%;
   --ring: 142.1 76.2% 36.3%;
   --radius: 0.5rem;
+
+  --airi-hover-outline: hsl(var(--primary) / 0.4);
+  --airi-outline-transition: outline-color 0.15s ease, outline-offset 0.15s ease;
 }
 
 [data-reka-popper-content-wrapper=""] {
@@ -62,6 +65,8 @@
   --border: 240 3.7% 15.9%;
   --input: 240 3.7% 15.9%;
   --ring: 142.4 71.8% 29.2%;
+
+  --airi-hover-outline: hsl(var(--primary) / 0.55);
 }
 
 html {

@@ -87,7 +87,8 @@
   }
 }
 
-.custom-block.info {
+.custom-block.info,
+.custom-block.note {
   @apply bg-slate-200/20 dark:bg-slate-900/80 border-none text-sm;
 
   &::before {
@@ -107,7 +108,8 @@
   }
 }
 
-.custom-block.tip {
+.custom-block.tip,
+.custom-block.important {
   @apply bg-violet-50 dark:bg-violet-900/20 border-none text-sm;
 
   &::before {
@@ -147,7 +149,8 @@
   }
 }
 
-.custom-block.danger {
+.custom-block.danger,
+.custom-block.caution {
   @apply bg-red-100 dark:bg-red-900/20 border-none text-sm;
 
   &::before {
@@ -170,6 +173,194 @@
 article.docs-article .custom-block {
   margin-top: 0.75rem;
   margin-bottom: 0.75rem;
+}
+
+/* `::: details` collapsible blocks. */
+.docs-article details.custom-block {
+  padding: 0;
+  background: hsl(var(--card));
+}
+
+.docs-article details.custom-block > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem 1.125rem;
+  color: hsl(var(--foreground));
+  font-weight: 600;
+  list-style: none;
+}
+
+.docs-article details.custom-block > summary::-webkit-details-marker {
+  display: none;
+}
+
+.docs-article details.custom-block > summary::before {
+  content: '';
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background-color: hsl(var(--muted-foreground));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.2s ease;
+}
+
+.docs-article details.custom-block[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.docs-article details.custom-block > :not(summary) {
+  margin-left: 1.125rem;
+  margin-right: 1.125rem;
+}
+
+.docs-article details.custom-block[open] > :last-child {
+  margin-bottom: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-article details.custom-block > summary::before {
+    transition: none;
+  }
+}
+
+/*
+ * `::: code-group` tabs. VitePress toggles `.active` on blocks in client code,
+ * while tab chrome lives in VitePress's default theme which this theme replaces.
+ */
+.vp-code-group {
+  margin: 1.25rem 0 1.5rem;
+}
+
+.vp-code-group .tabs {
+  position: relative;
+  display: flex;
+  padding: 0 0.5rem;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background-color: #eef2fb;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.dark .vp-code-group .tabs {
+  background-color: #181825;
+}
+
+.vp-code-group .tabs input {
+  position: fixed;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vp-code-group .tabs label {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.75rem;
+  line-height: 2.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.vp-code-group .tabs label::after {
+  position: absolute;
+  inset-inline: 0.5rem;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  content: '';
+  background-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.vp-code-group .tabs label:hover {
+  color: hsl(var(--foreground));
+}
+
+.vp-code-group .tabs input:checked + label {
+  color: hsl(var(--primary));
+}
+
+.vp-code-group .tabs input:checked + label::after {
+  background-color: hsl(var(--primary));
+}
+
+.vp-code-group .tabs input:focus-visible + label {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: -4px;
+  border-radius: 0.5rem;
+}
+
+.docs-article .vp-code-group div[class*='language-'] {
+  display: none;
+  margin: 0;
+}
+
+.docs-article .vp-code-group div[class*='language-'] > pre.shiki {
+  margin: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.docs-article .vp-code-group div[class*='language-'].active {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vp-code-group .tabs label,
+  .vp-code-group .tabs label::after {
+    transition: none;
+  }
+}
+
+/* Code blocks: horizontal scroll, language label, and hover copy affordance. */
+.docs-article div[class*='language-'] {
+  margin: 1.25rem 0 1.5rem;
+}
+
+.docs-article div[class*='language-'] > pre.shiki,
+.docs-article pre.vp-code {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  font-size: 0.84375rem;
+  line-height: 1.7;
+}
+
+.docs-article div[class*='language-'] > .lang {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  z-index: 1;
+  display: block;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: hsl(var(--muted-foreground) / 0.8);
+  line-height: 2.25rem;
+  transition: opacity 0.2s ease;
+}
+
+.docs-article div[class*='language-']:hover > .lang {
+  opacity: 0;
+}
+
+.docs-article div[class*='language-'] > .copy {
+  opacity: 0;
+  border: 1px solid transparent;
+}
+
+.docs-article div[class*='language-']:hover > .copy,
+.docs-article div[class*='language-'] > .copy:focus-visible {
+  opacity: 1;
+  border-color: hsl(var(--border));
+  background-color: hsl(var(--background));
 }
 
 pre.shiki.shiki-themes.catppuccin-latte.catppuccin-mocha {

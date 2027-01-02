@@ -13,9 +13,10 @@ import { GitChangelog, GitChangelogMarkdownSection } from '@nolebase/vitepress-p
 import { PageProperties } from '@nolebase/vitepress-plugin-page-properties/vite'
 import { tasklist } from '@mdit/plugin-tasklist'
 
+import { tableFrames } from './markdown/tables'
 import { frontmatterAssets } from './vite-frontmatter-assets'
 
-export { frontmatterAssets }
+export { frontmatterAssets, tableFrames }
 
 const themePackageName = '@proj-airi/vitepress-theme'
 
@@ -107,6 +108,7 @@ export function themeMarkdownOptions(): MarkdownOptions {
     config(md) {
       md.use(tasklist)
       md.use(footnote)
+      md.use(tableFrames)
     },
     anchor: {
       callback(token) {
